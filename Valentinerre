@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baachu 💖</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff4b5c, #ff758c);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+    color: rgba(255,255,255,0.7);
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-100vh) scale(1.5); }
+}
+
+.container {
+    padding: 20px;
+    margin-top: 40px;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: white;
+    color: #ff4b5c;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffe6ea;
+    transform: scale(1.05);
+}
+
+.quiz-box {
+    margin-top: 20px;
+    animation: fadeIn 1s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Letter Card */
+.letter {
+    background: white;
+    color: #333;
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 20px;
+    animation: fadeIn 2s ease;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.letter img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts Script -->
+<script>
+for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+<div class="container">
+
+<h1>💖 Valentine Quiz For My Baachu 💖</h1>
+
+<div id="quiz">
+
+<div class="quiz-box" id="q1">
+<h3>1️⃣ Who loves you the most?</h3>
+<button onclick="nextQ()">Me 💗</button>
+<button onclick="nextQ()">Always Me 💋</button>
+</div>
+
+<div class="quiz-box hidden">
+<h3>2️⃣ Who is the cutest person ever?</h3>
+<button onclick="nextQ()">You 🥹</button>
+<button onclick="nextQ()">Only You 🧿</button>
+</div>
+
+<div class="quiz-box hidden">
+<h3>3️⃣ Who is my forever Valentine?</h3>
+<button onclick="showLetter()">My Baachuuuu 💕</button>
+<button onclick="showLetter()">Only Us Forever 💖</button>
+</div>
+
+</div>
+
+<!-- Love Letter -->
+<div id="letterSection" class="hidden">
+
+<div class="letter">
+<h2>💌 A Letter For You</h2>
+
+<p>
+My dearest baachu 💗<br><br>
+
+Every moment with you feels like magic.  
+Your smile makes my world brighter.  
+Thank you for your time, your effort,  
+your patience and your endless love. 🧿🥹  
+
+You are my comfort,  
+my happiness,  
+and my forever Valentine. 💋  
+
+I don’t just love you…  
+I choose you.  
+Today. Tomorrow. Forever. 💖  
+
+Happy Valentine’s My Love 💕
+</p>
+
+<img src="us.jpg" alt="Our Beautiful Memory">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function nextQ() {
+    let current = document.querySelector(".quiz-box:not(.hidden)");
+    current.classList.add("hidden");
+    current.nextElementSibling.classList.remove("hidden");
+}
+
+function showLetter() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("letterSection").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
